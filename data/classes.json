@@ -1,0 +1,29 @@
+{
+  "classes": [
+    "ruim",
+    "medo",
+    "vontade",
+    "filho",
+    "aluno",
+    "acontecer",
+    "amarelo",
+    "banco",
+    "conhecer",
+    "espelho",
+    "america",
+    "aproveitar",
+    "bala",
+    "banheiro",
+    "barulho",
+    "cinco",
+    "esquina",
+    "maca",
+    "sapo",
+    "vacina"
+  ],
+  "n_classes": 20,
+  "n_frames": 45,
+  "n_landmarks": 126,
+  "source": "MINDS-Libras",
+  "notes": "126 = 21 pontos mao esquerda * 3 coords + 21 pontos mao direita * 3 coords"
+}

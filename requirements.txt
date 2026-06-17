@@ -1,0 +1,12 @@
+mediapipe
+opencv-python
+tensorflow
+tensorflowjs
+scikit-learn
+numpy
+pandas
+matplotlib
+seaborn
+tqdm
+joblib
+websockets

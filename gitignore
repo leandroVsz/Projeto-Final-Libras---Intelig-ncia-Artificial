@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+.venv/
+
+# Dados brutos e pesados (não versionar vídeos e arrays grandes)
+data/raw_videos/
+data/landmarks/
+data/splits/
+
+# Modelo MediaPipe (baixado automaticamente na primeira execução)
+data/hand_landmarker.task
+
+# Modelos treinados
+model/*.keras
+model/*.h5
+model/*.pkl
+model/tfjs/
+model/saved_model/
+model/training_curve.png
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Logs e cache
+*.log
+*.cache

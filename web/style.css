@@ -1,0 +1,233 @@
+/*  reset e base  */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:         #0f1117;
+  --surface:    #1a1d27;
+  --surface2:   #232635;
+  --border:     #2e3150;
+  --accent:     #7c6ff7;
+  --accent2:    #5dcaa5;
+  --accent3:    #f7c46f;   
+  --text:       #e8e8f0;
+  --text-muted: #8888aa;
+  --radius:     12px;
+  --font:       'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/*  header  */
+header {
+  padding: 24px 32px 16px;
+  border-bottom: 1px solid var(--border);
+}
+header h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.3px; }
+header .subtitle { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+/*  main layout  */
+main {
+  flex: 1;
+  display: flex;
+  gap: 24px;
+  padding: 24px 32px;
+  align-items: flex-start;
+}
+
+/*  câmera  */
+.video-container {
+  position: relative;
+  width: 640px;
+  height: 480px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+#video, #canvas {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+#canvas { z-index: 2; }
+
+#loading-overlay {
+  position: absolute; inset: 0; z-index: 10;
+  background: rgba(0,0,0,0.75);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 14px; font-size: 14px; color: var(--text-muted);
+}
+#loading-overlay.hidden { display: none; }
+
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/*  painel de resultado  */
+.result-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.prediction-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  text-align: center;
+  min-height: 120px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 8px;
+  transition: border-color 0.2s;
+}
+.prediction-box.active { border-color: var(--accent2); }
+
+.prediction-label {
+  font-size: 52px; font-weight: 700;
+  color: var(--text); letter-spacing: -1px;
+  text-transform: capitalize;
+}
+.confidence-label { font-size: 14px; color: var(--accent2); }
+
+/*  controles  */
+.controls {
+  display: flex; align-items: center;
+  gap: 12px; flex-wrap: wrap;
+}
+button {
+  background: var(--surface2); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px;
+  padding: 9px 18px; font-size: 14px; cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+button:hover:not(:disabled) { background: var(--surface); border-color: var(--accent); }
+button:disabled { opacity: 0.4; cursor: not-allowed; }
+#btn-speak { border-color: var(--accent2); color: var(--accent2); }
+
+.toggle-wrap {
+  display: flex; align-items: center;
+  gap: 8px; font-size: 13px;
+  color: var(--text-muted); cursor: pointer; user-select: none;
+}
+.toggle-wrap input { accent-color: var(--accent); }
+
+/*  painel do modo frase  */
+.phrase-panel {
+  background: var(--surface);
+  border: 2px solid var(--accent3);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 10px;
+  transition: border-color 0.2s;
+}
+.phrase-panel.hidden { display: none; }
+
+/* Flash verde ao concluir frase */
+.phrase-panel.phrase-concluding {
+  border-color: var(--accent2);
+  animation: flash-conclude 0.8s ease;
+}
+@keyframes flash-conclude {
+  0%, 100% { border-color: var(--accent3); }
+  40%       { border-color: var(--accent2); background: rgba(93,202,165,0.08); }
+}
+
+.phrase-header {
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 8px;
+}
+.phrase-title {
+  font-size: 13px; color: var(--accent3);
+}
+.phrase-title kbd {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px; font-size: 12px;
+  color: var(--text); font-family: monospace;
+}
+
+#btn-undo-word {
+  padding: 5px 12px; font-size: 12px;
+  border-color: var(--accent3); color: var(--accent3);
+}
+#btn-undo-word:hover:not(:disabled) { border-color: var(--accent3); background: rgba(247,196,111,0.1); }
+
+.phrase-words {
+  display: flex; flex-wrap: wrap;
+  align-items: center; gap: 6px;
+  min-height: 34px;
+}
+.phrase-placeholder { font-size: 13px; color: var(--text-muted); font-style: italic; }
+
+.phrase-word-tag {
+  background: var(--surface2);
+  border: 1px solid var(--accent3);
+  border-radius: 6px;
+  padding: 4px 10px; font-size: 13px;
+  color: var(--accent3); text-transform: capitalize;
+}
+.phrase-plus {
+  font-size: 14px; color: var(--text-muted);
+}
+
+/*  histórico  */
+.history-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px; min-height: 120px;
+}
+.history-title {
+  font-size: 12px; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+#history-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.history-tag {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px; font-size: 13px;
+  color: var(--text); text-transform: capitalize;
+}
+
+/* Frase completa no histórico — destaque diferente */
+.history-tag.phrase-tag {
+  border-color: var(--accent3);
+  color: var(--accent3);
+  font-size: 13px;
+  width: 100%;   /* ocupa linha inteira */
+  text-transform: none;
+}
+
+/*  footer  */
+footer {
+  padding: 14px 32px;
+  border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--text-muted);
+}
+
+/*  responsivo  */
+@media (max-width: 900px) {
+  main { flex-direction: column; }
+  .video-container { width: 100%; height: auto; aspect-ratio: 4/3; }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tradutor de Libras</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header>
+    <h1>Tradutor de Libras</h1>
+    <p class="subtitle">Reconhecimento em tempo real via câmera (funcioana agora pelo amor de Deus)</p>
+  </header>
+
+  <main>
+    <div class="video-container">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="canvas"></canvas>
+
+      <div id="loading-overlay">
+        <div class="spinner"></div>
+        <span id="loading-msg">Carregando...</span>
+      </div>
+    </div>
+
+    <div class="result-panel">
+      <div class="prediction-box" id="prediction-box">
+        <span class="prediction-label" id="pred-label">—</span>
+        <span class="confidence-label" id="pred-conf"></span>
+      </div>
+
+      <div class="controls">
+        <button id="btn-speak" disabled>Falar</button>
+        <button id="btn-clear">Limpar</button>
+        <label class="toggle-wrap">
+          <input type="checkbox" id="chk-auto-speak" checked/>
+          <span>Falar automaticamente</span>
+        </label>
+        <label class="toggle-wrap">
+          <input type="checkbox" id="chk-phrase-mode"/>
+          <span>Modo Frase</span>
+        </label>
+      </div>
+
+      <!-- Indicador do modo frase -->
+      <div id="phrase-panel" class="phrase-panel hidden">
+        <div class="phrase-header">
+          <span class="phrase-title"> Modo Frase ativo pressione <kbd>P</kbd> para concluir</span>
+          <button id="btn-undo-word" title="Desfazer última palavra">↩ Desfazer</button>
+        </div>
+        <div id="phrase-words" class="phrase-words">
+          <span class="phrase-placeholder">Faça sinais para compor a frase...</span>
+        </div>
+      </div>
+
+      <div class="history-panel">
+        <p class="history-title" id="history-title">Histórico de palavras</p>
+        <div id="history-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Projeto AT1N2 - MediaPipe + TensorFlow + Web Speech API</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

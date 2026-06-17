@@ -1,0 +1,289 @@
+{
+  "format": "layers-model",
+  "generatedBy": "TensorFlow 2.21.0",
+  "convertedBy": "custom convert_to_tfjs.py",
+  "modelTopology": {
+    "class_name": "Functional",
+    "config": {
+      "name": "functional",
+      "trainable": true,
+      "input_layers": [
+        [
+          "landmarks",
+          0,
+          0
+        ]
+      ],
+      "output_layers": [
+        [
+          "output",
+          0,
+          0
+        ]
+      ],
+      "layers": [
+        {
+          "class_name": "InputLayer",
+          "name": "landmarks",
+          "inbound_nodes": [],
+          "config": {
+            "batch_input_shape": [
+              null,
+              30,
+              126
+            ],
+            "dtype": "float32",
+            "sparse": false,
+            "ragged": false,
+            "name": "landmarks"
+          }
+        },
+        {
+          "class_name": "LSTM",
+          "name": "lstm_1",
+          "inbound_nodes": [
+            [
+              [
+                "landmarks",
+                0,
+                0,
+                {}
+              ]
+            ]
+          ],
+          "config": {
+            "name": "lstm_1",
+            "trainable": true,
+            "units": 128,
+            "activation": "tanh",
+            "recurrent_activation": "sigmoid",
+            "use_bias": true,
+            "return_sequences": true,
+            "return_state": false,
+            "go_backwards": false,
+            "stateful": false,
+            "unroll": false,
+            "dropout": 0.0,
+            "recurrent_dropout": 0.0,
+            "implementation": 2
+          }
+        },
+        {
+          "class_name": "Dropout",
+          "name": "dropout",
+          "inbound_nodes": [
+            [
+              [
+                "lstm_1",
+                0,
+                0,
+                {}
+              ]
+            ]
+          ],
+          "config": {
+            "name": "dropout",
+            "trainable": true,
+            "rate": 0.3,
+            "noise_shape": null,
+            "seed": null
+          }
+        },
+        {
+          "class_name": "LSTM",
+          "name": "lstm_2",
+          "inbound_nodes": [
+            [
+              [
+                "dropout",
+                0,
+                0,
+                {}
+              ]
+            ]
+          ],
+          "config": {
+            "name": "lstm_2",
+            "trainable": true,
+            "units": 64,
+            "activation": "tanh",
+            "recurrent_activation": "sigmoid",
+            "use_bias": true,
+            "return_sequences": false,
+            "return_state": false,
+            "go_backwards": false,
+            "stateful": false,
+            "unroll": false,
+            "dropout": 0.0,
+            "recurrent_dropout": 0.0,
+            "implementation": 2
+          }
+        },
+        {
+          "class_name": "Dropout",
+          "name": "dropout_1",
+          "inbound_nodes": [
+            [
+              [
+                "lstm_2",
+                0,
+                0,
+                {}
+              ]
+            ]
+          ],
+          "config": {
+            "name": "dropout_1",
+            "trainable": true,
+            "rate": 0.3,
+            "noise_shape": null,
+            "seed": null
+          }
+        },
+        {
+          "class_name": "Dense",
+          "name": "dense_1",
+          "inbound_nodes": [
+            [
+              [
+                "dropout_1",
+                0,
+                0,
+                {}
+              ]
+            ]
+          ],
+          "config": {
+            "name": "dense_1",
+            "trainable": true,
+            "units": 64,
+            "activation": "relu",
+            "use_bias": true,
+            "kernel_initializer": {
+              "class_name": "GlorotUniform",
+              "config": {}
+            },
+            "bias_initializer": {
+              "class_name": "Zeros",
+              "config": {}
+            }
+          }
+        },
+        {
+          "class_name": "Dense",
+          "name": "output",
+          "inbound_nodes": [
+            [
+              [
+                "dense_1",
+                0,
+                0,
+                {}
+              ]
+            ]
+          ],
+          "config": {
+            "name": "output",
+            "trainable": true,
+            "units": 10,
+            "activation": "softmax",
+            "use_bias": true,
+            "kernel_initializer": {
+              "class_name": "GlorotUniform",
+              "config": {}
+            },
+            "bias_initializer": {
+              "class_name": "Zeros",
+              "config": {}
+            }
+          }
+        }
+      ]
+    }
+  },
+  "weightsManifest": [
+    {
+      "paths": [
+        "group1-shard1of1.bin"
+      ],
+      "weights": [
+        {
+          "name": "lstm_1/kernel",
+          "shape": [
+            126,
+            512
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "lstm_1/recurrent_kernel",
+          "shape": [
+            128,
+            512
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "lstm_1/bias",
+          "shape": [
+            512
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "lstm_2/kernel",
+          "shape": [
+            128,
+            256
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "lstm_2/recurrent_kernel",
+          "shape": [
+            64,
+            256
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "lstm_2/bias",
+          "shape": [
+            256
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "dense_1/kernel",
+          "shape": [
+            64,
+            64
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "dense_1/bias",
+          "shape": [
+            64
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "output/kernel",
+          "shape": [
+            64,
+            10
+          ],
+          "dtype": "float32"
+        },
+        {
+          "name": "output/bias",
+          "shape": [
+            10
+          ],
+          "dtype": "float32"
+        }
+      ]
+    }
+  ]
+}

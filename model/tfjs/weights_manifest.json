@@ -1,0 +1,108 @@
+[
+  {
+    "layer": "lstm_1",
+    "weights": [
+      {
+        "name": "lstm_1/weight_0",
+        "shape": [
+          126,
+          512
+        ],
+        "dtype": "float32",
+        "byteOffset": 0
+      },
+      {
+        "name": "lstm_1/weight_1",
+        "shape": [
+          128,
+          512
+        ],
+        "dtype": "float32",
+        "byteOffset": 258048
+      },
+      {
+        "name": "lstm_1/weight_2",
+        "shape": [
+          512
+        ],
+        "dtype": "float32",
+        "byteOffset": 520192
+      }
+    ]
+  },
+  {
+    "layer": "lstm_2",
+    "weights": [
+      {
+        "name": "lstm_2/weight_0",
+        "shape": [
+          128,
+          256
+        ],
+        "dtype": "float32",
+        "byteOffset": 522240
+      },
+      {
+        "name": "lstm_2/weight_1",
+        "shape": [
+          64,
+          256
+        ],
+        "dtype": "float32",
+        "byteOffset": 653312
+      },
+      {
+        "name": "lstm_2/weight_2",
+        "shape": [
+          256
+        ],
+        "dtype": "float32",
+        "byteOffset": 718848
+      }
+    ]
+  },
+  {
+    "layer": "dense_1",
+    "weights": [
+      {
+        "name": "dense_1/weight_0",
+        "shape": [
+          64,
+          64
+        ],
+        "dtype": "float32",
+        "byteOffset": 719872
+      },
+      {
+        "name": "dense_1/weight_1",
+        "shape": [
+          64
+        ],
+        "dtype": "float32",
+        "byteOffset": 736256
+      }
+    ]
+  },
+  {
+    "layer": "output",
+    "weights": [
+      {
+        "name": "output/weight_0",
+        "shape": [
+          64,
+          10
+        ],
+        "dtype": "float32",
+        "byteOffset": 736512
+      },
+      {
+        "name": "output/weight_1",
+        "shape": [
+          10
+        ],
+        "dtype": "float32",
+        "byteOffset": 739072
+      }
+    ]
+  }
+]
